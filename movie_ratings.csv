@@ -1,0 +1,31 @@
+"user_id","user_name","movie_id","movie_title","release_year","rating"
+1,"Hala",1,"Oppenheimer",2023,4
+1,"Hala",2,"Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle",2025,3
+1,"Hala",3,"Sinners",2025,4
+1,"Hala",4,"Superman",2025,4
+1,"Hala",5,"SpiderMan: Brand New Day",2026,NULL
+1,"Hala",6,"The Odyssey",2026,NULL
+2,"Hussain",1,"Oppenheimer",2023,4
+2,"Hussain",2,"Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle",2025,4
+2,"Hussain",3,"Sinners",2025,5
+2,"Hussain",4,"Superman",2025,4
+2,"Hussain",5,"SpiderMan: Brand New Day",2026,4
+2,"Hussain",6,"The Odyssey",2026,5
+3,"Fatima",1,"Oppenheimer",2023,4
+3,"Fatima",2,"Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle",2025,4
+3,"Fatima",3,"Sinners",2025,5
+3,"Fatima",4,"Superman",2025,4
+3,"Fatima",5,"SpiderMan: Brand New Day",2026,4
+3,"Fatima",6,"The Odyssey",2026,NULL
+4,"Omar",1,"Oppenheimer",2023,5
+4,"Omar",2,"Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle",2025,4
+4,"Omar",3,"Sinners",2025,5
+4,"Omar",4,"Superman",2025,4
+4,"Omar",5,"SpiderMan: Brand New Day",2026,4
+4,"Omar",6,"The Odyssey",2026,5
+5,"Muneeb",1,"Oppenheimer",2023,5
+5,"Muneeb",2,"Demon Slayer: Kimetsu no Yaiba – The Movie: Infinity Castle",2025,4
+5,"Muneeb",3,"Sinners",2025,4
+5,"Muneeb",4,"Superman",2025,4
+5,"Muneeb",5,"SpiderMan: Brand New Day",2026,3
+5,"Muneeb",6,"The Odyssey",2026,5
