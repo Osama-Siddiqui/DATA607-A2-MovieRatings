@@ -1,0 +1,134 @@
+---
+title: "Movie Ratings - SQL and R"
+author: "Osama Siddiqui"
+format: html
+editor: visual
+---
+
+## Importing from github
+
+This imports data from github.
+
+```{r}
+url <- "https://raw.githubusercontent.com/Osama-Siddiqui/DATA607-A2-MovieRatings/refs/heads/main/movie_ratings.csv"
+
+movie_ratings <- read.csv(url, na.strings = c("", "NULL", "NA"))
+
+head(movie_ratings)
+
+```
+
+Test and see the sample data in the tables.
+
+```{r}
+dim(movie_ratings)
+str(movie_ratings)
+summary(movie_ratings)
+```
+
+How many rating were n/a (reviewer did not watch)
+
+```{r}
+sum(is.na(movie_ratings$rating))
+
+```
+
+\
+What percent of movies were not watched
+
+```{r}
+total_ratings <- nrow(movie_ratings)
+missing_ratings <- sum(is.na(movie_ratings$rating))
+
+missing_percentage <- missing_ratings / total_ratings * 100
+
+missing_percentage
+
+```
+
+Below is an Avg of the movie rating, but this ignores the N/A\
+
+```{r}
+movie_summary <- aggregate(
+  rating ~ movie_title,
+  data = movie_ratings,
+  FUN = mean
+)
+
+movie_summary$rating <- round(movie_summary$rating, 2)
+
+movie_summary
+```
+
+\
+This orders the movies by ratings (n/a still not applicable)
+
+```{r}
+movie_summary <- movie_summary[
+  order(-movie_summary$rating),
+]
+
+movie_summary
+```
+
+Number if rating per movie (how many movies were watched and where the n/a was applied)\
+
+```{r}
+rating_count <- aggregate(
+  rating ~ movie_title,
+  data = movie_ratings,
+  FUN = length
+)
+
+names(rating_count)[2] <- "rating_count"
+
+rating_count
+```
+
+This is the full data\
+
+```{r}
+final_summary <- merge(
+  movie_summary,
+  rating_count,
+  by = "movie_title"
+)
+
+final_summary <- final_summary[
+  order(-final_summary$rating),
+]
+
+final_summary
+```
+
+**Movie ratings Visualization**\
+
+```{r}
+library(ggplot2)
+
+ggplot(final_summary, 
+       aes(x = reorder(movie_title, rating), 
+           y = rating)) +
+  geom_col(fill = "steelblue") +
+  geom_text(aes(label = rating), hjust = -0.1) +
+  coord_flip() +
+  ylim(0, 5.5) +
+  labs(
+    title = "Average Movie Ratings",
+    x = "Movie",
+    y = "Average Rating"
+  ) +
+  theme_minimal()
+```
+
+**Conclusion**
+
+For this assignment, I used PostgreSQL to store movie ratings and R to analyze the collected data. Out of 30 possible ratings, 27 were provided, with 10% of the data missing. The Odyssey received the highest average rating, followed by Sinners. However, The Odyssey received fewer ratings than most of the other movies. I excluded missing values from the calculations rather than assigning them a rating. This assignment demonstrates how SQL and R can be used together to store, retrieve, and analyze data.
+
+## Acknowledgments and AI Disclosure
+
+ChatGPT (OpenAI) was used as a supplemental resource for R coding assistance, troubleshooting, and document organization.
+
+## References
+
+OpenAI. (2026). *ChatGPT (GPT-6.2)* \[Large language model\]. <https://chatgpt.com/>
